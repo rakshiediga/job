@@ -1,0 +1,14 @@
+{
+  "name": "naukri-job-apply-agent",
+  "version": "1.0.0",
+  "description": "Local confirm-before-apply Naukri.com job search agent using Playwright and your local Chrome session.",
+  "type": "module",
+  "scripts": {
+    "login": "node src/agent.js --login",
+    "search": "node src/agent.js --dry-run",
+    "start": "node src/agent.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.51.1"
+  }
+}

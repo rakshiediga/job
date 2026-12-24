@@ -1,0 +1,53 @@
+{
+  "roles": [
+    "software developer",
+    "frontend developer",
+    "web developer",
+    "apprentice"
+  ],
+  "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Python",
+    "Java"
+  ],
+  "locations": [
+    "bengaluru",
+    "bangalore",
+    "remote",
+    "work from home"
+  ],
+  "experienceYears": 1,
+  "maxDaysOld": 2,
+  "skipKeywords": [
+    "senior",
+    "sr.",
+    "lead",
+    "manager",
+    "architect",
+    "principal",
+    "staff",
+    "team lead",
+    "tech lead",
+    "director",
+    "sales",
+    "bpo",
+    "telecaller",
+    "business development",
+    "marketing",
+    "recruiter",
+    "hr ",
+    "customer support"
+  ],
+  "confirmBeforeApply": true,
+  "maxPagesPerRole": 2,
+  "maxApplicationsPerRun": 25,
+  "delayMinMs": 2000,
+  "delayMaxMs": 4500,
+  "browserChannel": "chrome",
+  "profileDir": "./browser-profile",
+  "appliedLogCsv": "./applied_jobs.csv",
+  "foundLogCsv": "./jobs_found.csv"
+}
