@@ -19,16 +19,7 @@ import {
 const ROOT = process.cwd();
 const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
 const APPLIED_LOG = path.resolve(ROOT, CONFIG.appliedLogCsv || './applied_jobs.csv');
-
-const ROLES_TO_SCAN = [
-  'software developer',
-  'frontend developer',
-  'web developer',
-  'react developer',
-  'python developer',
-  'java developer',
-  'apprentice',
-];
+const PENDING_MD = path.resolve(ROOT, './pending_links.md');
 
 const DEV_TITLE_KEYWORDS = [
   'developer',
@@ -39,7 +30,6 @@ const DEV_TITLE_KEYWORDS = [
   'front-end',
   'web',
   'react',
-  'javascript',
   'python',
   'java',
   'full stack',
@@ -106,9 +96,136 @@ function isLikelyTechJob(title, matchedSkills) {
   return DEV_TITLE_KEYWORDS.some((kw) => lower.includes(kw));
 }
 
+/**
+ * Try answering ONLY unambiguous Current CTC / Expected CTC prompts in Naukri's chatbot drawer.
+ * Returns { answeredAll: boolean, note: string }.
+ */
+async function tryAnswerCtcOnlyQuestions(page, config) {
+  const currentCtc = String(config.currentCtcLpa ?? '');
+  const expectedCtc = String(config.expectedCtcLpa ?? '');
+  if (!currentCtc && !expectedCtc) {
+    return { answeredAll: false, note: 'No CTC configured' };
+  }
+
+  let steps = 0;
+  while (steps < 4) {
+    steps++;
+    const drawer = page.locator('.chatbot_DrawerContentWrapper, [class*="chatbot_Drawer"]').first();
+    if (!(await drawer.isVisible({ timeout: 1500 }).catch(() => false))) {
+      return { answeredAll: true, note: 'Drawer closed after CTC answers' };
+    }
+
+    const text = (await drawer.innerText().catch(() => '')).toLowerCase();
+    const input = drawer.locator('div[contenteditable="true"], input[type="text"], textarea').last();
+    const saveBtn = drawer.locator('button:has-text("Save"), .sendMsgbtn_container, button:has-text("Submit")').first();
+
+    let answer = null;
+    if (text.includes('current ctc') || text.includes('current salary') || text.includes('present ctc')) {
+      answer = currentCtc;
+    } else if (text.includes('expected ctc') || text.includes('expected salary')) {
+      answer = expectedCtc;
+    }
+
+    if (!answer || !(await input.isVisible({ timeout: 1000 }).catch(() => false))) {
+      return { answeredAll: false, note: 'Non-CTC recruiter question appeared' };
+    }
+
+    await input.click();
+    await input.fill(answer).catch(async () => {
+      await page.keyboard.type(answer);
+    });
+    await sleep(600);
+    if (await saveBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
+      await saveBtn.click();
+    } else {
+      await page.keyboard.press('Enter');
+    }
+    await sleep(1800);
+  }
+
+  return { answeredAll: false, note: 'Additional recruiter questions remain' };
+}
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQuotes) {
+      if (ch === '"' && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        cur += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      out.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function writePendingLinksReport(csvPath, outPath) {
+  if (!fs.existsSync(csvPath)) return { questions: [], external: [], applied: [] };
+  const lines = fs.readFileSync(csvPath, 'utf8').split(/\r?\n/).filter(Boolean);
+  if (lines.length < 2) return { questions: [], external: [], applied: [] };
+
+  const headers = parseCsvLine(lines[0]);
+  const rows = lines.slice(1).map((line) => {
+    const vals = parseCsvLine(line);
+    const obj = {};
+    headers.forEach((h, idx) => (obj[h] = vals[idx] || ''));
+    return obj;
+  });
+
+  const questions = [];
+  const external = [];
+  const applied = [];
+  const seen = new Set();
+
+  for (const r of rows) {
+    if (!r.url || seen.has(r.url)) continue;
+    seen.add(r.url);
+    if (r.status === 'needs_questions') questions.push(r);
+    else if (r.status === 'external_site') external.push(r);
+    else if (['applied', 'applied_clicked', 'applied_with_questions'].includes(r.status)) applied.push(r);
+  }
+
+  const md = [
+    '# Naukri Pending Job Links',
+    '',
+    `Generated: ${new Date().toISOString()}`,
+    `Configured CTC: Current **${CONFIG.currentCtcLpa} LPA** | Expected **${CONFIG.expectedCtcLpa} LPA**`,
+    '',
+    `## Applied Directly (${applied.length})`,
+    ...applied.map((r, i) => `${i + 1}. [${r.title} — ${r.company}](${r.url}) (${r.location} | ${r.experience})`),
+    '',
+    `## Recruiter Questions Needed (${questions.length})`,
+    ...questions.map((r, i) => `${i + 1}. [${r.title} — ${r.company}](${r.url}) (${r.location} | ${r.experience} | ${r.matchedSkills || 'general dev'})`),
+    '',
+    `## External Company Site (${external.length})`,
+    ...external.map((r, i) => `${i + 1}. [${r.title} — ${r.company}](${r.url}) (${r.location} | ${r.experience} | ${r.matchedSkills || 'general dev'})`),
+    '',
+  ].join('\n');
+
+  fs.writeFileSync(outPath, md, 'utf8');
+  return { questions, external, applied };
+}
+
 async function main() {
   const seen = loadSeenUrls(APPLIED_LOG);
+  const rolesToScan = CONFIG.roles || ['software developer', 'frontend developer', 'web developer', 'python developer', 'full stack developer', 'apprentice'];
   const userDataDir = path.resolve(ROOT, CONFIG.profileDir || './browser-profile');
+
   const ctx = await chromium.launchPersistentContext(userDataDir, {
     channel: CONFIG.browserChannel || 'chrome',
     headless: false,
@@ -118,9 +235,16 @@ async function main() {
 
   const candidates = [];
   const dedupe = new Set();
-  const appliedList = [];
-  const questionList = [];
-  const summary = { scannedCards: 0, newCandidates: 0, applied: 0, already_applied: 0, external_site: 0, needs_questions: 0, errors: 0 };
+  const summary = {
+    rolesScanned: rolesToScan.length,
+    scannedCards: 0,
+    newCandidates: 0,
+    applied: 0,
+    already_applied: 0,
+    external_site: 0,
+    needs_questions: 0,
+    errors: 0,
+  };
 
   try {
     const page = ctx.pages()[0] || (await ctx.newPage());
@@ -131,12 +255,13 @@ async function main() {
       return;
     }
 
-    // Scan pages 1..3 for expanded dev roles, skipping everything already seen in applied_jobs.csv
-    for (const role of ROLES_TO_SCAN) {
-      for (const pageNum of [1, 2, 3]) {
+    // Focus scan on python developer and full stack developer (plus any new jobs in other roles)
+    const maxPages = CONFIG.maxPagesPerRole || 2;
+    for (const role of rolesToScan) {
+      for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
         const urls = [
-          buildNaukriSearchUrl({ role, experienceYears: 1, maxDaysOld: 2, page: pageNum }),
-          buildRemoteSearchUrl({ role, experienceYears: 1, maxDaysOld: 2, page: pageNum }),
+          buildNaukriSearchUrl({ role, experienceYears: CONFIG.experienceYears || 1, maxDaysOld: CONFIG.maxDaysOld || 2, page: pageNum }),
+          buildRemoteSearchUrl({ role, experienceYears: CONFIG.experienceYears || 1, maxDaysOld: CONFIG.maxDaysOld || 2, page: pageNum }),
         ];
 
         for (const url of urls) {
@@ -158,8 +283,8 @@ async function main() {
             if (hasSkipKeyword(`${card.title} ${card.company}`, CONFIG.skipKeywords)) continue;
 
             const daysAgo = parseDaysAgo(card.posted);
-            if (daysAgo !== null && daysAgo > 2) continue;
-            if (!isExperienceMatch(card.experience, 1)) continue;
+            if (daysAgo !== null && daysAgo > (CONFIG.maxDaysOld || 2)) continue;
+            if (!isExperienceMatch(card.experience, CONFIG.experienceYears || 1)) continue;
             if (!isLocationMatch(card.location, CONFIG.locations)) continue;
 
             const matchedSkills = getMatchedSkills(`${card.title} ${card.snippet} ${card.tags.join(' ')}`, CONFIG.skills);
@@ -181,13 +306,13 @@ async function main() {
       }
     }
 
-    // Prioritize highest skill matches first
     candidates.sort((a, b) => b.skillScore - a.skillScore);
     summary.newCandidates = candidates.length;
-    console.log(`\nScanned ${summary.scannedCards} cards -> ${candidates.length} NEW relevant tech jobs to try.`);
+    console.log(`\nScanned ${summary.scannedCards} cards -> ${candidates.length} NEW relevant tech jobs.`);
 
-    // Cap at 35 checks per run to stay friendly and safe on Naukri
-    const batch = candidates.slice(0, 35);
+    const maxApps = CONFIG.maxApplicationsPerRun || 25;
+    const batch = candidates.slice(0, maxApps);
+
     for (let i = 0; i < batch.length; i++) {
       const job = batch[i];
       console.log(`[${i + 1}/${batch.length}] ${job.title} | ${job.company} (${job.matchedSkills || 'general dev'})`);
@@ -217,6 +342,7 @@ async function main() {
           .first();
         if (await externalBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
           summary.external_site++;
+          console.log('  -> External company site (added to pending_links.md)');
           appendAppliedLog(APPLIED_LOG, { ...job, status: 'external_site', notes: 'Apply on company site' });
           continue;
         }
@@ -250,11 +376,13 @@ async function main() {
           .catch(() => false);
 
         if (hasDrawer) {
-          console.log('  -> Recruiter questionnaire popped up (saved for you)');
-          summary.needs_questions++;
-          questionList.push(job);
-          appendAppliedLog(APPLIED_LOG, { ...job, status: 'needs_questions', notes: 'Recruiter questionnaire popped up' });
-          continue;
+          const ctcResult = await tryAnswerCtcOnlyQuestions(page, CONFIG);
+          if (!ctcResult.answeredAll) {
+            console.log(`  -> Recruiter questions remain (${ctcResult.note}); added to pending_links.md`);
+            summary.needs_questions++;
+            appendAppliedLog(APPLIED_LOG, { ...job, status: 'needs_questions', notes: ctcResult.note });
+            continue;
+          }
         }
 
         const confirmed = await page
@@ -266,12 +394,10 @@ async function main() {
         if (confirmed || page.url().includes('saveApply')) {
           console.log('  -> APPLIED SUCCESSFULLY!');
           summary.applied++;
-          appliedList.push(job);
-          appendAppliedLog(APPLIED_LOG, { ...job, status: 'applied', notes: 'Direct Naukri apply confirmed' });
+          appendAppliedLog(APPLIED_LOG, { ...job, status: 'applied', notes: `Direct apply confirmed (CTC ${CONFIG.currentCtcLpa}/${CONFIG.expectedCtcLpa})` });
         } else {
           console.log('  -> Apply clicked');
           summary.applied++;
-          appliedList.push(job);
           appendAppliedLog(APPLIED_LOG, { ...job, status: 'applied_clicked', notes: `Post-click URL: ${page.url()}` });
         }
       } catch (err) {
@@ -280,10 +406,11 @@ async function main() {
       }
     }
 
-    console.log('\n=== DEEP SCAN & APPLY SUMMARY ===');
+    const report = writePendingLinksReport(APPLIED_LOG, PENDING_MD);
+    console.log('\n=== SUMMARY ===');
     console.log(JSON.stringify(summary, null, 2));
-    console.log('APPLIED_JOBS:', JSON.stringify(appliedList, null, 2));
-    console.log('QUESTIONNAIRE_JOBS:', JSON.stringify(questionList, null, 2));
+    console.log(`Pending report saved to: ${PENDING_MD}`);
+    console.log(`Total Applied: ${report.applied.length} | Questions: ${report.questions.length} | External: ${report.external.length}`);
   } finally {
     await ctx.close().catch(() => {});
   }

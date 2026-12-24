@@ -2,4 +2,5 @@ node_modules/
 browser-profile/
 applied_jobs.csv
 jobs_found.csv
+pending_links.md
 .env

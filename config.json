@@ -3,6 +3,8 @@
     "software developer",
     "frontend developer",
     "web developer",
+    "python developer",
+    "full stack developer",
     "apprentice"
   ],
   "skills": [
@@ -21,6 +23,8 @@
   ],
   "experienceYears": 1,
   "maxDaysOld": 2,
+  "currentCtcLpa": 2.4,
+  "expectedCtcLpa": 4,
   "skipKeywords": [
     "senior",
     "sr.",
