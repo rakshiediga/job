@@ -1,10 +1,11 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { URL } from 'node:url';
+import { URL, fileURLToPath } from 'node:url';
 
 const PORT = Number(process.env.PORT || 3000);
-const ROOT = process.cwd();
+const __filename = fileURLToPath(import.meta.url);
+const ROOT = path.dirname(__filename);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -12,13 +13,30 @@ const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
 };
+
+function emptyPayload() {
+  return {
+    stats: {
+      total: 0,
+      applied: 0,
+      naukriApplied: 0,
+      wellfoundApplied: 0,
+      needsQuestions: 0,
+      needsNote: 0,
+      externalSite: 0,
+    },
+    jobs: [],
+  };
+}
 
 function handleApiJobs(searchParams, res) {
   const dataPath = path.join(ROOT, 'data', 'jobs.json');
   const payload = fs.existsSync(dataPath)
     ? JSON.parse(fs.readFileSync(dataPath, 'utf8'))
-    : { stats: { total: 0, applied: 0, naukriApplied: 0, wellfoundApplied: 0, needsQuestions: 0, needsNote: 0, externalSite: 0 }, jobs: [] };
+    : emptyPayload();
 
   const platform = searchParams.get('platform') || 'all';
   const status = searchParams.get('status') || 'all';
@@ -64,9 +82,16 @@ const server = http.createServer(async (req, res) => {
     return chatHandler(req, res);
   }
 
-  let filePath = path.join(ROOT, url.pathname === '/' ? 'index.html' : url.pathname);
+  // Serve empty JS fallback when data/jobs-data.js is not present in cloud deploy
+  if (url.pathname === '/data/jobs-data.js' && !fs.existsSync(path.join(ROOT, 'data', 'jobs-data.js'))) {
+    res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+    return res.end(`window.CAREER_HUB_DATA = ${JSON.stringify(emptyPayload())};\n`);
+  }
+
+  const safePath = path.normalize(url.pathname === '/' ? 'index.html' : url.pathname).replace(/^(\.\.(\/|\\|$))+/, '');
+  const filePath = path.join(ROOT, safePath);
   if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('Not Found');
   }
 
@@ -79,3 +104,5 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`Career Hub API server running at http://localhost:${PORT}`);
   console.log(`API endpoint: http://localhost:${PORT}/api/jobs`);
 });
+
+export default server;

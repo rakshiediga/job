@@ -1,11 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const APP_ROOT = path.resolve(__dirname, '..');
 
 export default function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Content-Type', 'application/json');
 
-  const dataPath = path.join(process.cwd(), 'data', 'jobs.json');
+  const dataPath = path.join(APP_ROOT, 'data', 'jobs.json');
   if (!fs.existsSync(dataPath)) {
     return res.status(200).json({
       stats: { total: 0, applied: 0, naukriApplied: 0, wellfoundApplied: 0, needsQuestions: 0, needsNote: 0, externalSite: 0 },

@@ -1,12 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ToolLoopAgent, tool, isStepCount } from 'ai';
 import { z } from 'zod';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const APP_ROOT = path.resolve(__dirname, '..');
 
 const DEFAULT_MODEL = process.env.AI_MODEL || 'anthropic/claude-haiku-5.5';
 
 function loadJobsData() {
-  const dataPath = path.join(process.cwd(), 'data', 'jobs.json');
+  const dataPath = path.join(APP_ROOT, 'data', 'jobs.json');
   if (!fs.existsSync(dataPath)) {
     return {
       stats: {
