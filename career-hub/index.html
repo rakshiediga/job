@@ -125,6 +125,21 @@
     .chat-form { display: flex; gap: 8px; }
     .chat-form input { flex: 1; min-width: 0; }
     .empty { color: var(--muted); padding: 20px; text-align: center; }
+    .quick-search {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
+    }
+    .quick-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; width: 100%; }
+    .qs-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      text-decoration: none; white-space: nowrap; transition: border-color 0.15s ease;
+    }
+    .qs-btn:hover { border-color: var(--accent); text-decoration: none; color: #fff; }
+    .qs-btn.naukri { border-color: rgba(56, 189, 248, 0.45); color: var(--blue); }
+    .qs-btn.wellfound { border-color: rgba(255, 107, 157, 0.45); color: var(--pink); }
+    .qs-btn.linkedin { border-color: rgba(108, 140, 255, 0.5); color: var(--accent); }
+    .qs-btn.internshala { border-color: rgba(56, 211, 159, 0.45); color: var(--green); }
     @media (max-width: 720px) {
       html, body { overflow-x: hidden; }
       .container { padding: 14px 12px 48px; }
@@ -184,6 +199,9 @@
       .chat-chips::-webkit-scrollbar { display: none; }
       .chip-btn { flex: 0 0 auto; white-space: nowrap; }
       .chat-form input { font-size: 16px; }
+      .quick-search { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+      .quick-search::-webkit-scrollbar { display: none; }
+      .quick-label { display: none; }
       .checklist-grid, .flash-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -232,6 +250,16 @@
     </div>
 
     <section id="tab-jobs" class="panel active">
+      <div class="quick-search">
+        <span class="quick-label">1-Tap Live Search (Past 24 Hrs / Entry-Level)</span>
+        <a class="qs-btn naukri" href="https://www.naukri.com/software-developer-jobs-in-bengaluru?k=software+developer&l=bengaluru&experience=0&jobAge=1" target="_blank" rel="noopener">Naukri BLR 24h ↗</a>
+        <a class="qs-btn naukri" href="https://www.naukri.com/software-developer-jobs?k=software+developer&l=remote&wfhType=2&experience=0&jobAge=1" target="_blank" rel="noopener">Naukri Remote 24h ↗</a>
+        <a class="qs-btn wellfound" href="https://wellfound.com/role/l/software-engineer/bengaluru" target="_blank" rel="noopener">Wellfound BLR ↗</a>
+        <a class="qs-btn wellfound" href="https://wellfound.com/role/r/software-engineer" target="_blank" rel="noopener">Wellfound Remote ↗</a>
+        <a class="qs-btn wellfound" href="https://wellfound.com/role/r/software-engineer-intern" target="_blank" rel="noopener">Wellfound Intern ↗</a>
+        <a class="qs-btn linkedin" href="https://www.linkedin.com/jobs/search/?keywords=software%20developer&location=Bengaluru%2C%20Karnataka%2C%20India&f_TPR=r86400&f_E=1%2C2" target="_blank" rel="noopener">LinkedIn 24h ↗</a>
+        <a class="qs-btn internshala" href="https://internshala.com/internships/work-from-home-web-development,python-django,react-js-internships/" target="_blank" rel="noopener">Internshala Remote ↗</a>
+      </div>
       <div class="filters">
         <input type="text" id="searchInput" placeholder="Search title, company, skill, location..." />
         <select id="platformFilter">
