@@ -505,6 +505,52 @@
       return div;
     }
 
+    function localAssistantReply(msg) {
+      const q = msg.toLowerCase();
+      const s = DATA.stats || {};
+      const jobs = DATA.jobs || [];
+      const fmt = (list) =>
+        list.slice(0, 8).map((j, i) => `${i + 1}. ${j.title} — ${j.company} (${j.location})\n   ${j.url}`).join("\n");
+
+      if (q.includes("stat") || q.includes("count") || q.includes("total") || q.includes("how many")) {
+        return `Live Career Hub Stats:\n• Total tracked: ${s.total || jobs.length}\n• Applied: ${s.applied || 0} (Naukri: ${s.naukriApplied || 0}, Wellfound: ${s.wellfoundApplied || 0})\n• Recruiter questions: ${s.needsQuestions || 0}\n• Wellfound founder notes: ${s.needsNote || 0}\n• External company sites: ${s.externalSite || 0}`;
+      }
+      if (q.includes("wellfound") || q.includes("founder note") || (q.includes("note") && !q.includes("draft"))) {
+        const list = jobs.filter((j) => j.platform === "Wellfound" && j.status === "needs_note");
+        return list.length
+          ? `Wellfound jobs needing a personal founder note (${list.length} total, showing top 8):\n${fmt(list)}`
+          : "No pending Wellfound founder notes found.";
+      }
+      if (q.includes("question") || q.includes("naukri")) {
+        const list = jobs.filter((j) => j.status === "needs_questions");
+        return list.length
+          ? `Naukri jobs needing recruiter questions (${list.length}):\n${fmt(list)}`
+          : "No pending Naukri recruiter questions found.";
+      }
+      if (q.includes("external") || q.includes("company site")) {
+        const list = jobs.filter((j) => j.status === "external_site");
+        return list.length
+          ? `External company site links (${list.length} total, showing top 8):\n${fmt(list)}`
+          : "No external company site links found.";
+      }
+      if (q.includes("draft") || q.includes("template") || q.includes("dm") || q.includes("referral") || q.includes("follow")) {
+        if (q.includes("linkedin") || q.includes("dm")) return TEMPLATES[1].text;
+        if (q.includes("referral")) return TEMPLATES[2].text;
+        if (q.includes("follow")) return TEMPLATES[3].text;
+        return TEMPLATES[0].text;
+      }
+
+      const words = q.split(/\s+/).filter((w) => w.length >= 2);
+      const hits = jobs.filter((j) => {
+        const hay = `${j.title} ${j.company} ${j.location} ${j.skills} ${j.platform} ${j.status}`.toLowerCase();
+        return words.some((w) => hay.includes(w));
+      });
+      if (hits.length > 0) {
+        return `Found ${hits.length} matching job(s) (showing top 8):\n${fmt(hits)}`;
+      }
+      return `I'm running in offline/static mode on GitHub Pages with ${jobs.length} tracked jobs loaded.\nTry asking:\n• "My job stats"\n• "Pending Wellfound notes"\n• "Naukri questions"\n• "External company sites"\n• "Draft founder note" / "Draft LinkedIn DM"\n• Or any keyword like "react", "python", "bengaluru", "remote"`;
+    }
+
     async function sendChat(text) {
       const msg = text.trim();
       if (!msg) return;
@@ -519,13 +565,15 @@
           body: JSON.stringify({ message: msg }),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          pending.textContent = data.error || `Error ${res.status} — make sure server.js or Vercel is running with AI_GATEWAY_API_KEY.`;
+        if (res.ok && data.reply) {
+          pending.textContent = data.reply;
+        } else if ([404, 405, 503].includes(res.status)) {
+          pending.textContent = localAssistantReply(msg);
         } else {
-          pending.textContent = data.reply || "(empty reply)";
+          pending.textContent = localAssistantReply(msg);
         }
       } catch {
-        pending.textContent = "Cannot reach /api/chat. Start `node server.js` locally or deploy on Vercel with AI_GATEWAY_API_KEY configured.";
+        pending.textContent = localAssistantReply(msg);
       } finally {
         chatSendBtn.disabled = false;
       }
