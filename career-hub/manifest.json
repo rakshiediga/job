@@ -1,0 +1,9 @@
+{
+  "name": "Career Hub — Job Tracker",
+  "short_name": "Career Hub",
+  "description": "60-Day IT Job Tracker, Outreach Templates & Interview Prep (Naukri + Wellfound)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#6c8cff"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "career-hub",
+  "version": "1.0.0",
+  "description": "Mobile-ready Career Hub PWA with REST API and Vercel AI SDK Job Assistant Agent.",
+  "type": "module",
+  "scripts": {
+    "sync": "node build-data.js",
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ai": "latest",
+    "zod": "^3.24.0"
+  }
+}
