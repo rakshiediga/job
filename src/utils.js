@@ -130,25 +130,27 @@ export function slugifyRole(role) {
  */
 export function buildNaukriSearchUrl({ role, experienceYears = 1, maxDaysOld = 2, page = 1 }) {
   const slug = slugifyRole(role);
+  const jobAge = maxDaysOld <= 1 ? 1 : maxDaysOld <= 3 ? 3 : maxDaysOld <= 7 ? 7 : 15;
   const basePath = page > 1 ? `https://www.naukri.com/${slug}-jobs-in-bengaluru-${page}` : `https://www.naukri.com/${slug}-jobs-in-bengaluru`;
   const params = new URLSearchParams({
     k: role,
     l: 'bengaluru, remote',
     experience: String(experienceYears),
-    jobAge: String(Math.max(1, maxDaysOld <= 1 ? 1 : 3)),
+    jobAge: String(jobAge),
   });
   return `${basePath}?${params.toString()}`;
 }
 
 export function buildRemoteSearchUrl({ role, experienceYears = 1, maxDaysOld = 2, page = 1 }) {
   const slug = slugifyRole(role);
+  const jobAge = maxDaysOld <= 1 ? 1 : maxDaysOld <= 3 ? 3 : maxDaysOld <= 7 ? 7 : 15;
   const basePath = page > 1 ? `https://www.naukri.com/${slug}-jobs-${page}` : `https://www.naukri.com/${slug}-jobs`;
   const params = new URLSearchParams({
     k: role,
     l: 'remote',
     wfhType: '2', // Work from home / remote filter on Naukri
     experience: String(experienceYears),
-    jobAge: String(Math.max(1, maxDaysOld <= 1 ? 1 : 3)),
+    jobAge: String(jobAge),
   });
   return `${basePath}?${params.toString()}`;
 }

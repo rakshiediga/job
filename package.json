@@ -7,7 +7,8 @@
     "login": "node src/agent.js --login",
     "search": "node src/agent.js --dry-run",
     "start": "node src/agent.js",
-    "auto": "node src/scan-and-apply.js"
+    "auto": "node src/scan-and-apply.js",
+    "daily": "node src/daily-1000-sweep.js"
   },
   "dependencies": {
     "playwright-core": "^1.51.1"

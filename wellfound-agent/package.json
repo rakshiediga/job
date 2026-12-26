@@ -1,0 +1,15 @@
+{
+  "name": "wellfound-job-apply-agent",
+  "version": "1.0.0",
+  "description": "Local Wellfound.com IT fresher job search and apply agent following RULES.md.",
+  "type": "module",
+  "scripts": {
+    "login": "node src/agent.js --login",
+    "search": "node src/agent.js --dry-run",
+    "start": "node src/agent.js",
+    "auto": "node src/agent.js --auto"
+  },
+  "dependencies": {
+    "playwright-core": "^1.51.1"
+  }
+}

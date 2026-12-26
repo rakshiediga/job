@@ -1,0 +1,7 @@
+node_modules/
+browser-profile/
+applied_jobs.csv
+jobs_found.csv
+entry_level_jobs.csv
+pending_links.md
+.env

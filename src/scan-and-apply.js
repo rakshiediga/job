@@ -260,8 +260,8 @@ async function main() {
     for (const role of rolesToScan) {
       for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
         const urls = [
-          buildNaukriSearchUrl({ role, experienceYears: CONFIG.experienceYears || 1, maxDaysOld: CONFIG.maxDaysOld || 2, page: pageNum }),
-          buildRemoteSearchUrl({ role, experienceYears: CONFIG.experienceYears || 1, maxDaysOld: CONFIG.maxDaysOld || 2, page: pageNum }),
+          buildNaukriSearchUrl({ role, experienceYears: CONFIG.experienceYears ?? 0, maxDaysOld: CONFIG.maxDaysOld ?? 7, page: pageNum }),
+          buildRemoteSearchUrl({ role, experienceYears: CONFIG.experienceYears ?? 0, maxDaysOld: CONFIG.maxDaysOld ?? 7, page: pageNum }),
         ];
 
         for (const url of urls) {
@@ -283,8 +283,8 @@ async function main() {
             if (hasSkipKeyword(`${card.title} ${card.company}`, CONFIG.skipKeywords)) continue;
 
             const daysAgo = parseDaysAgo(card.posted);
-            if (daysAgo !== null && daysAgo > (CONFIG.maxDaysOld || 2)) continue;
-            if (!isExperienceMatch(card.experience, CONFIG.experienceYears || 1)) continue;
+            if (daysAgo !== null && daysAgo > (CONFIG.maxDaysOld ?? 7)) continue;
+            if (!isExperienceMatch(card.experience, CONFIG.experienceYears ?? 0)) continue;
             if (!isLocationMatch(card.location, CONFIG.locations)) continue;
 
             const matchedSkills = getMatchedSkills(`${card.title} ${card.snippet} ${card.tags.join(' ')}`, CONFIG.skills);

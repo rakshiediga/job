@@ -21,8 +21,8 @@
     "remote",
     "work from home"
   ],
-  "experienceYears": 1,
-  "maxDaysOld": 2,
+  "experienceYears": 0,
+  "maxDaysOld": 1,
   "currentCtcLpa": 2.4,
   "expectedCtcLpa": 4,
   "skipKeywords": [
@@ -53,11 +53,17 @@
     "videography",
     "bess engineer",
     "accounts",
-    "volunteer"
+    "volunteer",
+    "ship management",
+    "business analyst",
+    "finance apprentice",
+    "pharmacist",
+    "hvac",
+    "creative hand"
   ],
   "confirmBeforeApply": true,
-  "maxPagesPerRole": 2,
-  "maxApplicationsPerRun": 25,
+  "maxPagesPerRole": 4,
+  "maxApplicationsPerRun": 30,
   "delayMinMs": 2000,
   "delayMaxMs": 4500,
   "browserChannel": "chrome",
