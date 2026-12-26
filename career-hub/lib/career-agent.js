@@ -7,7 +7,7 @@ import { z } from 'zod';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.resolve(__dirname, '..');
 
-const DEFAULT_MODEL = process.env.AI_MODEL || 'anthropic/claude-haiku-5.5';
+const DEFAULT_MODEL = process.env.AI_MODEL || 'anthropic/claude-haiku-4.5';
 
 function loadJobsData() {
   const dataPath = path.join(APP_ROOT, 'data', 'jobs.json');
