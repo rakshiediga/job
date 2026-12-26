@@ -1,26 +1,15 @@
 {
   "stats": {
-    "generatedAt": "2026-12-26T21:54:25.980Z",
-    "total": 93,
-    "applied": 17,
+    "generatedAt": "2026-12-26T22:00:37.943Z",
+    "total": 103,
+    "applied": 23,
     "naukriApplied": 10,
-    "wellfoundApplied": 7,
+    "wellfoundApplied": 13,
     "needsQuestions": 6,
-    "needsNote": 32,
+    "needsNote": 36,
     "externalSite": 38
   },
-  "lastRun": {
-    "startedAt": "2026-12-26T21:17:22.000Z",
-    "finishedAt": "2026-12-26T21:25:06.000Z",
-    "durationSeconds": 358,
-    "durationText": "5m 58s",
-    "newJobs": 20,
-    "appliedThisRun": 7,
-    "totalJobs": 93,
-    "totalApplied": 17,
-    "naukriStatus": "done",
-    "wellfoundStatus": "done"
-  },
+  "lastRun": null,
   "jobs": [
     {
       "platform": "Naukri",
@@ -971,13 +960,145 @@
     {
       "platform": "Wellfound",
       "status": "needs_note",
+      "title": "Remote Full Stack Engineer",
+      "company": "Startup",
+      "location": "Remote Full Stack Engineer",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/4302145-remote-full-stack-engineer",
+      "timestamp": "2026-12-26T21:59:19.404Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "applied",
+      "title": "Software Engineer, Backend",
+      "company": "Startup",
+      "location": "Remote only • Vancouver, British Columbia",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/4916910-software-engineer-backend",
+      "timestamp": "2026-12-26T21:59:25.584Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "needs_note",
+      "title": "Software Engineer, Full Stack",
+      "company": "Startup",
+      "location": "remote • Oakland+1",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/3626403-software-engineer-full-stack",
+      "timestamp": "2026-12-26T21:59:32.438Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "applied",
+      "title": "Machine Learning Engineer, Growth",
+      "company": "Startup",
+      "location": "Remote only • San Francisco, California",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/5406760-machine-learning-engineer-growth",
+      "timestamp": "2026-12-26T21:59:40.103Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "applied",
+      "title": "Software Engineer, Identity Platform",
+      "company": "Startup",
+      "location": "Remote only • Mountain View, California",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/5321010-software-engineer-identity-platform",
+      "timestamp": "2026-12-26T21:59:47.541Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "applied",
+      "title": "Thermal Engineer",
+      "company": "Startup",
+      "location": "Remote only • San Francisco, California",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/5118770-thermal-engineer",
+      "timestamp": "2026-12-26T21:59:55.221Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "needs_note",
+      "title": "Software Engineer",
+      "company": "Startup",
+      "location": "Remote only • Dubai, United Arab Emirates+3",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/2448180-software-engineer",
+      "timestamp": "2026-12-26T22:00:01.318Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "needs_note",
+      "title": "Software Engineer",
+      "company": "Startup",
+      "location": "Remote only • Everywhere",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/5135205-software-engineer",
+      "timestamp": "2026-12-26T22:00:08.259Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "needs_note",
+      "title": "Frontend engineer",
+      "company": "Startup",
+      "location": "Remote only • Everywhere",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/3129305-frontend-engineer",
+      "timestamp": "2026-12-26T22:00:14.415Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "applied",
+      "title": "Frontend Engineer, Payments & Risk",
+      "company": "Startup",
+      "location": "Remote only • San Francisco, California",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/5323360-frontend-engineer-payments-risk",
+      "timestamp": "2026-12-26T22:00:21.035Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "applied",
+      "title": "Frontend Engineer",
+      "company": "Startup",
+      "location": "Remote • Kyiv",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/5106589-frontend-engineer",
+      "timestamp": "2026-12-26T22:00:28.006Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "needs_note",
+      "title": "Frontend Engineer",
+      "company": "Startup",
+      "location": "Remote only • Everywhere",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/5389624-frontend-engineer",
+      "timestamp": "2026-12-26T22:00:34.400Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "needs_note",
       "title": "Frontend Engineer",
       "company": "Startup",
       "location": "Bangalore",
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/5376853-frontend-engineer",
-      "timestamp": "2026-12-26T21:54:25.979Z"
+      "timestamp": "2026-12-26T22:00:37.941Z"
     },
     {
       "platform": "Wellfound",
@@ -988,7 +1109,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/4473355-frontend-engineer",
-      "timestamp": "2026-12-26T21:54:25.980Z"
+      "timestamp": "2026-12-26T22:00:37.943Z"
     },
     {
       "platform": "Wellfound",
@@ -999,7 +1120,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/5269014-fresher-back-end-developer",
-      "timestamp": "2026-12-26T21:54:25.980Z"
+      "timestamp": "2026-12-26T22:00:37.943Z"
     },
     {
       "platform": "Wellfound",
@@ -1010,7 +1131,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/3833392-web-developer-intern",
-      "timestamp": "2026-12-26T21:54:25.980Z"
+      "timestamp": "2026-12-26T22:00:37.943Z"
     },
     {
       "platform": "Wellfound",
@@ -1021,29 +1142,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/4829673-fullstack-web-developer",
-      "timestamp": "2026-12-26T21:54:25.980Z"
-    },
-    {
-      "platform": "Wellfound",
-      "status": "needs_note",
-      "title": "Software Engineer",
-      "company": "Startup",
-      "location": "Remote only • Everywhere",
-      "experience": "Entry / 0-1 Yrs",
-      "skills": "IT",
-      "url": "https://wellfound.com/jobs/5135205-software-engineer",
-      "timestamp": "2026-12-26T21:54:25.980Z"
-    },
-    {
-      "platform": "Wellfound",
-      "status": "needs_note",
-      "title": "Frontend engineer",
-      "company": "Startup",
-      "location": "Remote only • Everywhere",
-      "experience": "Entry / 0-1 Yrs",
-      "skills": "IT",
-      "url": "https://wellfound.com/jobs/3129305-frontend-engineer",
-      "timestamp": "2026-12-26T21:54:25.980Z"
+      "timestamp": "2026-12-26T22:00:37.943Z"
     }
   ]
 }
