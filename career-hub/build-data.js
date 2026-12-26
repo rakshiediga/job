@@ -117,7 +117,17 @@ const stats = {
   externalSite: jobs.filter((j) => j.status === 'external_site').length,
 };
 
-const payload = { stats, jobs };
+const lastRunPath = path.join(DATA_DIR, 'last-run.json');
+let lastRun = null;
+if (fs.existsSync(lastRunPath)) {
+  try {
+    lastRun = JSON.parse(fs.readFileSync(lastRunPath, 'utf8'));
+  } catch {
+    lastRun = null;
+  }
+}
+
+const payload = { stats, lastRun, jobs };
 fs.writeFileSync(path.join(DATA_DIR, 'jobs.json'), JSON.stringify(payload, null, 2), 'utf8');
 fs.writeFileSync(path.join(DATA_DIR, 'jobs-data.js'), `window.CAREER_HUB_DATA = ${JSON.stringify(payload)};\n`, 'utf8');
 
