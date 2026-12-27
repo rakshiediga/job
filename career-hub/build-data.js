@@ -51,14 +51,20 @@ const naukriRows = readCsv(path.resolve(ROOT, '../applied_jobs.csv'));
 const wellfoundRows = readCsv(path.resolve(ROOT, '../wellfound-agent/applied_jobs.csv'));
 const wellfoundEntryRows = readCsv(path.resolve(ROOT, '../wellfound-agent/entry_level_jobs.csv'));
 
-const seen = new Set();
-const jobs = [];
+const jobMap = new Map();
+const STATUS_PRIORITY = { applied: 3, needs_questions: 2, needs_note: 2, external_site: 1 };
+
+function upsertJob(job) {
+  const existing = jobMap.get(job.url);
+  if (!existing || (STATUS_PRIORITY[job.status] || 0) > (STATUS_PRIORITY[existing.status] || 0)) {
+    jobMap.set(job.url, job);
+  }
+}
 
 for (const r of naukriRows) {
   const st = normalizeStatus(r.status);
-  if (!r.url || seen.has(r.url) || st === 'other') continue;
-  seen.add(r.url);
-  jobs.push({
+  if (!r.url || st === 'other') continue;
+  upsertJob({
     platform: 'Naukri',
     status: st,
     title: r.title || 'IT Role',
@@ -73,9 +79,8 @@ for (const r of naukriRows) {
 
 for (const r of wellfoundRows) {
   const st = normalizeStatus(r.status);
-  if (!r.url || seen.has(r.url) || st === 'other') continue;
-  seen.add(r.url);
-  jobs.push({
+  if (!r.url || st === 'other') continue;
+  upsertJob({
     platform: 'Wellfound',
     status: st,
     title: r.title || 'Software Engineer',
@@ -89,11 +94,10 @@ for (const r of wellfoundRows) {
 }
 
 for (const r of wellfoundEntryRows) {
-  if (!r.url || seen.has(r.url)) continue;
+  if (!r.url || jobMap.has(r.url)) continue;
   const loc = (r.location || '').toLowerCase();
   if (!loc.includes('bengaluru') && !loc.includes('bangalore') && !loc.includes('india') && !loc.includes('everywhere')) continue;
-  seen.add(r.url);
-  jobs.push({
+  upsertJob({
     platform: 'Wellfound',
     status: 'needs_note',
     title: r.title || 'Entry Level Dev',
@@ -105,6 +109,8 @@ for (const r of wellfoundEntryRows) {
     timestamp: new Date().toISOString(),
   });
 }
+
+const jobs = Array.from(jobMap.values());
 
 const stats = {
   generatedAt: new Date().toISOString(),
