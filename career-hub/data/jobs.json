@@ -1,12 +1,12 @@
 {
   "stats": {
-    "generatedAt": "2026-12-26T22:00:37.943Z",
-    "total": 103,
-    "applied": 23,
+    "generatedAt": "2026-12-27T17:08:52.972Z",
+    "total": 106,
+    "applied": 25,
     "naukriApplied": 10,
-    "wellfoundApplied": 13,
+    "wellfoundApplied": 15,
     "needsQuestions": 6,
-    "needsNote": 36,
+    "needsNote": 37,
     "externalSite": 38
   },
   "lastRun": null,
@@ -1091,6 +1091,39 @@
     },
     {
       "platform": "Wellfound",
+      "status": "applied",
+      "title": "Full-Stack Engineer - Creative Agents",
+      "company": "Startup",
+      "location": "Remote only • United States",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/4850330-full-stack-engineer-creative-agents",
+      "timestamp": "2026-12-27T17:08:38.249Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "applied",
+      "title": "Full-Stack Engineer (Backend Leaning) - Creative Agents",
+      "company": "Startup",
+      "location": "Remote only • United States",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/4851160-full-stack-engineer-backend-leaning-creative-agents",
+      "timestamp": "2026-12-27T17:08:44.591Z"
+    },
+    {
+      "platform": "Wellfound",
+      "status": "needs_note",
+      "title": "Software Engineer",
+      "company": "Startup",
+      "location": "Remote only • United States",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://wellfound.com/jobs/3172551-software-engineer",
+      "timestamp": "2026-12-27T17:08:50.693Z"
+    },
+    {
+      "platform": "Wellfound",
       "status": "needs_note",
       "title": "Frontend Engineer",
       "company": "Startup",
@@ -1098,7 +1131,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/5376853-frontend-engineer",
-      "timestamp": "2026-12-26T22:00:37.941Z"
+      "timestamp": "2026-12-27T17:08:52.971Z"
     },
     {
       "platform": "Wellfound",
@@ -1109,7 +1142,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/4473355-frontend-engineer",
-      "timestamp": "2026-12-26T22:00:37.943Z"
+      "timestamp": "2026-12-27T17:08:52.972Z"
     },
     {
       "platform": "Wellfound",
@@ -1120,7 +1153,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/5269014-fresher-back-end-developer",
-      "timestamp": "2026-12-26T22:00:37.943Z"
+      "timestamp": "2026-12-27T17:08:52.972Z"
     },
     {
       "platform": "Wellfound",
@@ -1131,7 +1164,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/3833392-web-developer-intern",
-      "timestamp": "2026-12-26T22:00:37.943Z"
+      "timestamp": "2026-12-27T17:08:52.972Z"
     },
     {
       "platform": "Wellfound",
@@ -1142,7 +1175,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/4829673-fullstack-web-developer",
-      "timestamp": "2026-12-26T22:00:37.943Z"
+      "timestamp": "2026-12-27T17:08:52.972Z"
     }
   ]
 }
