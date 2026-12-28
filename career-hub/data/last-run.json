@@ -1,12 +1,12 @@
 ﻿{
-    "startedAt":  "2026-12-28T15:36:25.3485100Z",
-    "finishedAt":  "2026-12-28T15:41:06.9884626Z",
-    "durationSeconds":  282,
-    "durationText":  "4m 41s",
-    "newJobs":  15,
-    "appliedThisRun":  1,
+    "startedAt":  "2026-12-28T15:43:54.4457531Z",
+    "finishedAt":  "2026-12-28T15:46:37.4195104Z",
+    "durationSeconds":  163,
+    "durationText":  "2m 42s",
+    "newJobs":  0,
+    "appliedThisRun":  0,
     "totalJobs":  121,
     "totalApplied":  39,
     "naukriStatus":  "done",
-    "wellfoundStatus":  "done"
+    "wellfoundStatus":  "skipped"
 }
