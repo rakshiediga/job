@@ -1,13 +1,13 @@
 {
   "stats": {
-    "generatedAt": "2026-12-27T18:33:20.070Z",
-    "total": 106,
-    "applied": 38,
-    "naukriApplied": 10,
+    "generatedAt": "2026-12-28T15:41:07.878Z",
+    "total": 121,
+    "applied": 39,
+    "naukriApplied": 11,
     "wellfoundApplied": 28,
     "needsQuestions": 6,
     "needsNote": 24,
-    "externalSite": 38
+    "externalSite": 52
   },
   "lastRun": null,
   "jobs": [
@@ -606,6 +606,171 @@
       "timestamp": "2026-12-26T19:14:22.701Z"
     },
     {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "AI Researcher: Defense and Intelligence",
+      "company": "Auric Ai Labs",
+      "location": "Bengaluru, Mumbai",
+      "experience": "0-5 Yrs",
+      "skills": "Python",
+      "url": "https://www.naukri.com/job-listings-ai-researcher-defense-and-intelligence-auric-ai-labs-mumbai-bengaluru-0-to-5-years-281226502796",
+      "timestamp": "2026-12-28T15:39:38.737Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903896",
+      "timestamp": "2026-12-28T15:39:41.209Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903895",
+      "timestamp": "2026-12-28T15:39:43.734Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226904378",
+      "timestamp": "2026-12-28T15:39:46.665Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903266",
+      "timestamp": "2026-12-28T15:39:49.258Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903253",
+      "timestamp": "2026-12-28T15:39:51.704Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903928",
+      "timestamp": "2026-12-28T15:39:54.540Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903448",
+      "timestamp": "2026-12-28T15:39:58.020Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903393",
+      "timestamp": "2026-12-28T15:40:00.984Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "applied",
+      "title": "Mobile Application Developer Intern",
+      "company": "Next Learn Technologies",
+      "location": "Hybrid - Bengaluru",
+      "experience": "3 months duration",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-mobile-application-developer-intern-next-learn-technologies-bengaluru-0-to-1-years-281226020733",
+      "timestamp": "2026-12-28T15:40:06.812Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903251",
+      "timestamp": "2026-12-28T15:40:09.861Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903238",
+      "timestamp": "2026-12-28T15:40:12.510Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226902992",
+      "timestamp": "2026-12-28T15:40:17.886Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903205",
+      "timestamp": "2026-12-28T15:40:20.664Z"
+    },
+    {
+      "platform": "Naukri",
+      "status": "external_site",
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "location": "Bengaluru",
+      "experience": "0-1 Yrs",
+      "skills": "IT",
+      "url": "https://www.naukri.com/job-listings-custom-software-engineer-accenture-solutions-pvt-ltd-bengaluru-0-to-1-years-281226903170",
+      "timestamp": "2026-12-28T15:40:23.629Z"
+    },
+    {
       "platform": "Wellfound",
       "status": "needs_note",
       "title": "Software Engineer",
@@ -1131,7 +1296,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/5376853-frontend-engineer",
-      "timestamp": "2026-12-27T18:33:20.069Z"
+      "timestamp": "2026-12-28T15:41:07.877Z"
     },
     {
       "platform": "Wellfound",
@@ -1142,7 +1307,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/4473355-frontend-engineer",
-      "timestamp": "2026-12-27T18:33:20.070Z"
+      "timestamp": "2026-12-28T15:41:07.878Z"
     },
     {
       "platform": "Wellfound",
@@ -1153,7 +1318,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/5269014-fresher-back-end-developer",
-      "timestamp": "2026-12-27T18:33:20.070Z"
+      "timestamp": "2026-12-28T15:41:07.878Z"
     },
     {
       "platform": "Wellfound",
@@ -1164,7 +1329,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/3833392-web-developer-intern",
-      "timestamp": "2026-12-27T18:33:20.070Z"
+      "timestamp": "2026-12-28T15:41:07.878Z"
     },
     {
       "platform": "Wellfound",
@@ -1175,7 +1340,7 @@
       "experience": "Entry / 0-1 Yrs",
       "skills": "IT",
       "url": "https://wellfound.com/jobs/4829673-fullstack-web-developer",
-      "timestamp": "2026-12-27T18:33:20.070Z"
+      "timestamp": "2026-12-28T15:41:07.878Z"
     }
   ]
 }
